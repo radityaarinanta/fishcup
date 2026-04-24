@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Penjual - Fish Cup</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-container {
+            display: flex;
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+        }
+        .sidebar {
+            width: 250px;
+            background: var(--surface-color);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+        }
+        .sidebar-menu {
+            list-style: none;
+        }
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: var(--primary-light);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .admin-content {
+            flex: 1;
+            padding: 30px;
+            background: var(--bg-color);
+        }
+        .form-card {
+            background: var(--surface-color);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container" style="max-width: 100%; padding: 0 30px;">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-fish-fins"></i> Fish<span>Cup</span> <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-secondary);">| Admin</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Ke Halaman Utama</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i class="fa-solid fa-plus"></i> Tambah Produk</a></li>
+                <li><a href="#" onclick="bukaManajemenTambak()"><i class="fa-solid fa-certificate"></i> Manajemen Tambak</a></li>
+                <li><a href="#" onclick="bukaLogistik()"><i class="fa-solid fa-box"></i> Manajemen Logistik</a></li>
+            </ul>
+        </aside>
+
+        <main class="admin-content">
+            <h2>Tambah Produk Baru</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">Tambahkan ikan baru ke Pasar Biasa atau Buka Lelang (Live Auction).</p>
+            
+            <div class="form-card">
+                <form id="formTambahProduk">
+                    <div class="form-group">
+                        <label>Tipe Penjualan</label>
+                        <select id="tipePenjualan" class="form-control">
+                            <option value="pasar">Pasar Ikan Biasa (Harga Tetap)</option>
+                            <option value="lelang">Buka Lelang (Live Auction)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nama Ikan</label>
+                        <input type="text" id="namaIkan" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Nama Tambak (Penjual)</label>
+                        <input type="text" id="namaPenjual" class="form-control" value="Tambak Anda (Verified)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Foto Ikan (Opsional)</label>
+                        <input type="file" id="fileFotoIkan" class="form-control" accept="image/*" style="padding: 10px;">
+                        <small style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 5px; display: block;">Upload gambar dari perangkat Anda. Maks 5MB. Jika kosong, sistem memakai gambar bawaan.</small>
+                    </div>
+
+                    <div id="previewFotoIkan" style="display: none; margin-bottom: 15px; text-align: center;">
+                        <img id="imgPreviewIkan" src="" style="max-width: 100%; max-height: 200px; border-radius: 8px; border: 1px solid var(--border-color);">
+                    </div>
+
+                    <div class="form-group">
+                        <label>URL Video Checking (Opsional)</label>
+                        <input type="url" id="videoIkanUrl" class="form-control">
+                        <small style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 5px; display: block;">Masukkan link video dari Cloud Storage, YouTube atau URL langsung (.mp4). Jika kosong, tombol video tidak akan muncul.</small>
+                    </div>
+
+                    <div class="form-group" id="hargaBiasaGroup">
+                        <label>Harga Jual</label>
+                        <input type="number" id="hargaBiasa" class="form-control">
+                    </div>
+
+                    <div class="form-group" id="stokIkanGroup">
+                        <label>Stok Ikan</label>
+                        <input type="number" id="stokIkan" class="form-control" value="1" min="1">
+                    </div>
+
+                    <div id="lelangFields" style="display: none; background: var(--primary-light); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <div class="form-group">
+                            <label>Harga Buka (Starting Bid)</label>
+                            <input type="number" id="hargaBuka" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Durasi Lelang (Menit)</label>
+                            <input type="number" id="durasiLelang" class="form-control" value="60">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" id="btnSubmit">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Simpan ke Cloud Database
+                    </button>
+                    <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px; display: none;" id="btnCancelEdit">
+                        Batal Edit
+                    </button>
+                </form>
+            </div>
+
+            
+            <div class="form-card" style="max-width: 100%; margin-bottom: 30px;">
+                <h3 style="margin-bottom: 20px; color: var(--primary-color);"><i class="fa-solid fa-store"></i> Daftar Produk Pasar (Harga Tetap)</h3>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 12px;">Gambar</th>
+                                <th style="padding: 12px;">Nama Ikan</th>
+                                <th style="padding: 12px;">Harga</th>
+                                <th style="padding: 12px;">Stok</th>
+                                <th style="padding: 12px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelPasar"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="form-card" style="max-width: 100%;">
+                <h3 style="margin-bottom: 20px; color: var(--accent-color);"><i class="fa-solid fa-gavel"></i> Daftar Produk Lelang (Live Auction)</h3>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 12px;">Gambar</th>
+                                <th style="padding: 12px;">Nama Ikan</th>
+                                <th style="padding: 12px;">Bid Tertinggi</th>
+                                <th style="padding: 12px;">Pemenang Bid</th>
+                                <th style="padding: 12px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelLelang"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    
+    <div id="modalManajemenTambak" class="modal-overlay">
+        <div class="modal-card" style="max-width: 700px;">
+            <button class="modal-close" onclick="document.getElementById('modalManajemenTambak').classList.remove('active')"><i class="fa-solid fa-times"></i></button>
+            <h3 class="modal-title"><i class="fa-solid fa-certificate" style="color: var(--secondary-color);"></i> Manajemen Tambak Terverifikasi</h3>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px;">Daftar seluruh tambak yang telah diakui oleh sistem Fish Cup.</p>
+            
+            <button class="btn btn-primary" style="margin-bottom: 15px; width: 100%;" onclick="bukaFormDaftarTambak()">
+                <i class="fa-solid fa-plus"></i> Daftarkan Tambak Baru
+            </button>
+
+            <div id="daftarManajemenTambakContainer" style="max-height: 400px; overflow-y: auto;">
+                <p style="text-align: center; color: var(--text-secondary); margin-top: 20px;">Memuat data tambak...</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="modalDaftarTambak" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="document.getElementById('modalDaftarTambak').classList.remove('active')"><i class="fa-solid fa-times"></i></button>
+            <h3 class="modal-title" id="judulModalTambak">Daftarkan Tambak Terverifikasi</h3>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px;">Tambak yang didaftarkan akan mendapat lencana Verified Farm dan ditampilkan di halaman utama.</p>
+            
+            <input type="hidden" id="editTambakId">
+            
+            <div class="form-group">
+                <label>Nama Pemilik Tambak (Opsional)</label>
+                <input type="text" id="namaPemilikTambak" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Nama Tambak</label>
+                <input type="text" id="namaTambakVerified" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Lokasi / Kota Tambak</label>
+                <input type="text" id="lokasiTambak" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Koordinat GPS (Manual / Otomatis)</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="koordinatTambak" class="form-control">
+                    <button type="button" class="btn btn-outline" id="btnDeteksiGps" onclick="deteksiKoordinatTambak()" style="white-space: nowrap;">
+                        <i class="fa-solid fa-location-crosshairs"></i> Deteksi
+                    </button>
+                </div>
+                <small id="gpsStatusTeks" style="color: var(--text-secondary); display: block; margin-top: 5px;">Ketik manual (copy dari Google Maps) ATAU klik Deteksi.</small>
+            </div>
+
+            <div class="form-group">
+                <label>Foto Tambak (Opsional)</label>
+                <input type="file" id="fileFotoTambak" class="form-control" accept="image/*" style="padding: 10px;">
+                <small style="color: var(--text-secondary); display: block; margin-top: 5px;">Upload gambar dari perangkat Anda. Maks 5MB.</small>
+            </div>
+
+            
+            <div id="previewFotoTambak" style="display: none; margin-bottom: 15px; text-align: center;">
+                <img id="imgPreviewTambak" src="" style="max-width: 100%; max-height: 200px; border-radius: 8px; border: 1px solid var(--border-color);">
+            </div>
+
+            <button class="btn btn-primary" id="btnDaftarTambak" style="width: 100%; background-color: var(--secondary-color);" onclick="simpanTambakVerified()">
+                <i class="fa-solid fa-certificate"></i> Daftarkan Tambak
+            </button>
+        </div>
+    </div>
+
+    
+    <div id="modalLogistik" class="modal-overlay">
+        <div class="modal-card" style="max-width: 600px;">
+            <button class="modal-close" onclick="document.getElementById('modalLogistik').classList.remove('active')"><i class="fa-solid fa-times"></i></button>
+            <h3 class="modal-title"><i class="fa-solid fa-truck-fast" style="color: var(--primary-color);"></i> Pesanan Logistik Khusus</h3>
+
+            
+            <div style="display: flex; gap: 8px; margin-bottom: 15px;">
+                <button id="tabMenunggu" onclick="gantiTab('menunggu')"
+                    style="flex:1; padding: 8px 5px; border-radius: 8px; border: 2px solid var(--accent-color); background: var(--accent-color); color: white; font-weight: 600; font-size: 0.82rem; cursor: pointer;">
+                    <i class="fa-solid fa-clock"></i> Menunggu <span id="badgeMenunggu" style="background:white;color:var(--accent-color);border-radius:20px;padding:1px 7px;font-size:0.78rem;margin-left:3px;">0</span>
+                </button>
+                <button id="tabSiap" onclick="gantiTab('siap')"
+                    style="flex:1; padding: 8px 5px; border-radius: 8px; border: 2px solid var(--primary-color); background: transparent; color: var(--primary-color); font-weight: 600; font-size: 0.82rem; cursor: pointer;">
+                    <i class="fa-solid fa-box-open"></i> Siap Kemas <span id="badgeSiap" style="background:var(--primary-color);color:white;border-radius:20px;padding:1px 7px;font-size:0.78rem;margin-left:3px;">0</span>
+                </button>
+                <button id="tabSelesai" onclick="gantiTab('selesai')"
+                    style="flex:1; padding: 8px 5px; border-radius: 8px; border: 2px solid var(--secondary-color); background: transparent; color: var(--secondary-color); font-weight: 600; font-size: 0.82rem; cursor: pointer;">
+                    <i class="fa-solid fa-circle-check"></i> Selesai <span id="badgeSelesai" style="background:var(--secondary-color);color:white;border-radius:20px;padding:1px 7px;font-size:0.78rem;margin-left:3px;">0</span>
+                </button>
+            </div>
+
+            
+            <div id="kontenMenunggu" style="max-height: 400px; overflow-y: auto; display: block;">
+                <p style="text-align:center;color:var(--text-secondary);margin-top:20px;">Memuat data...</p>
+            </div>
+            <div id="kontenSiap" style="max-height: 400px; overflow-y: auto; display: none;">
+                <p style="text-align:center;color:var(--text-secondary);margin-top:20px;">Memuat data...</p>
+            </div>
+            <div id="kontenSelesai" style="max-height: 400px; overflow-y: auto; display: none;">
+                <p style="text-align:center;color:var(--text-secondary);margin-top:20px;">Memuat data...</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="modalLihatBukti" class="modal-overlay">
+        <div class="modal-card" style="text-align: center;">
+            <button class="modal-close" onclick="document.getElementById('modalLihatBukti').classList.remove('active')"><i class="fa-solid fa-times"></i></button>
+            <h3 class="modal-title">Bukti Transfer Bank</h3>
+            <img id="imgBuktiTransfer" src="" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 15px;">
+        </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+    <script>
+        function bukaManajemenTambak() {
+            document.getElementById('modalManajemenTambak').classList.add('active');
+        }
+
+        function bukaFormDaftarTambak() {
+            document.getElementById('editTambakId').value = '';
+            document.getElementById('judulModalTambak').innerText = 'Daftarkan Tambak Terverifikasi';
+            document.getElementById('btnDaftarTambak').innerHTML = '<i class="fa-solid fa-certificate"></i> Daftarkan Tambak';
+            
+            // Reset form
+            document.getElementById('namaPemilikTambak').value = '';
+            document.getElementById('namaTambakVerified').value = '';
+            document.getElementById('lokasiTambak').value = '';
+            document.getElementById('koordinatTambak').value = '';
+            document.getElementById('fileFotoTambak').value = '';
+            document.getElementById('previewFotoTambak').style.display = 'none';
+            pendingFotoTambakBase64 = null;
+            document.getElementById('btnDeteksiGps').innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Deteksi';
+            
+            document.getElementById('modalManajemenTambak').classList.remove('active');
+            document.getElementById('modalDaftarTambak').classList.add('active');
+        }
+        
+        let pendingFotoTambakBase64 = null;
+
+        // Listener untuk preview gambar tambak
+        document.getElementById('fileFotoTambak')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                pendingFotoTambakBase64 = event.target.result;
+                const imgPreview = document.getElementById('imgPreviewTambak');
+                imgPreview.src = pendingFotoTambakBase64;
+                document.getElementById('previewFotoTambak').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        async function simpanTambakVerified() {
+            const id = document.getElementById('editTambakId').value;
+            const pemilik = document.getElementById('namaPemilikTambak').value;
+            const nama = document.getElementById('namaTambakVerified').value;
+            const lokasi = document.getElementById('lokasiTambak').value;
+            const koordinat = document.getElementById('koordinatTambak').value;
+            const foto = pendingFotoTambakBase64;
+            
+            if(!nama || !lokasi || !koordinat) {
+                alert("Mohon lengkapi Nama Tambak, Lokasi, dan Koordinat GPS!");
+                return;
+            }
+            
+            const btn = document.getElementById('btnDaftarTambak');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+            btn.disabled = true;
+
+            try {
+                if (id) {
+                    await window.editTambakDb(id, pemilik, nama, lokasi, koordinat, foto);
+                    alert("Data tambak berhasil diperbarui!");
+                } else {
+                    await window.tambahTambakDb(pemilik, nama, lokasi, koordinat, foto);
+                    alert("Tambak berhasil didaftarkan!");
+                }
+                document.getElementById('modalDaftarTambak').classList.remove('active');
+                bukaManajemenTambak(); // Kembali ke list
+            } catch (e) {
+                alert("Gagal menyimpan tambak.");
+            } finally {
+                btn.innerHTML = id ? '<i class="fa-solid fa-save"></i> Simpan Perubahan' : '<i class="fa-solid fa-certificate"></i> Daftarkan Tambak';
+                btn.disabled = false;
+            }
+        }
+
+        function bukaLogistik() {
+            document.getElementById('modalLogistik').classList.add('active');
+        }
+
+        function deteksiKoordinatTambak() {
+            const btn = document.getElementById('btnDeteksiGps');
+            const input = document.getElementById('koordinatTambak');
+            const status = document.getElementById('gpsStatusTeks');
+
+            if (!navigator.geolocation) {
+                alert("Geolokasi tidak didukung oleh browser Anda.");
+                return;
+            }
+
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+            status.textContent = "Mencari sinyal GPS...";
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude.toFixed(5);
+                    const lng = position.coords.longitude.toFixed(5);
+                    
+                    input.value = `${lat}, ${lng}`;
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> OK';
+                    btn.disabled = false;
+                    status.innerHTML = '<span style="color: var(--secondary-color);">Koordinat berhasil didapatkan!</span>';
+                },
+                (error) => {
+                    alert("Gagal mendapatkan lokasi GPS. Pastikan izin lokasi diberikan.");
+                    btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Coba';
+                    btn.disabled = false;
+                    status.innerHTML = '<span style="color: var(--accent-color);">Gagal mendapatkan koordinat.</span>';
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        }
+    </script>
+</body>
+</html>
+

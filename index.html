@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fish Cup - Lelang Ikan Langsung & Terpercaya</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-fish-fins"></i> Fish<span>Cup</span>
+            </a>
+            <div class="nav-links">
+                <a href="#beranda" class="active">Beranda</a>
+                <a href="#lelang">Live Auction</a>
+                <a href="#verifikasi">Tambak Terverifikasi</a>
+                <a href="#" id="navPesananSaya" style="display: none; color: var(--primary-color);"><i class="fa-solid fa-box-open"></i> Pesanan Saya</a>
+                <a href="admin.html" id="navDashboard" style="display: none; color: var(--accent-color);"><i class="fa-solid fa-store"></i> Kelola Toko (Admin)</a>
+            </div>
+            <div class="nav-actions" id="userProfile">
+                <button class="btn btn-outline" id="btnLogin">Masuk / Daftar</button>
+            </div>
+        </div>
+    </nav>
+
+    
+    <header class="hero" id="beranda">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Beli Ikan Kualitas Terbaik, Langsung dari Tambak.</h1>
+                <p>Fish Cup menghadirkan revolusi transaksi perikanan dengan fitur Lelang Langsung, Geotagging Tambak Terverifikasi, dan Logistik Khusus Hewan Hidup.</p>
+                <div class="hero-buttons">
+                    <a href="#lelang" class="btn btn-primary" id="btnIkutLelang">Ikut Lelang Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="glass-card hero-stats">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-gavel"></i>
+                        <div>
+                            <h4 id="statLelangAktif">0</h4>
+                            <p>Lelang Aktif</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <div>
+                            <h4 id="statTambakVerified">0</h4>
+                            <p>Tambak Verified</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="pasar" class="section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-store" style="color: var(--primary-color);"></i> Pasar Ikan (Beli Langsung)</h2>
+                <a href="#pasar" id="lihatSemuaPasar" class="view-all">Lihat Semua <i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+            
+            <div class="auction-grid" id="pasarGrid">
+                
+            </div>
+        </section>
+
+        
+        <section id="lelang" class="section">
+            <div class="section-header">
+                <h2><span class="live-dot"></span> Live Auction Berlangsung</h2>
+                <a href="#lelang" id="lihatSemuaLelang" class="view-all">Lihat Semua <i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+            
+            <div class="auction-grid" id="auctionGrid">
+                
+            </div>
+        </section>
+
+        
+        <section id="verifikasi" class="section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-certificate" style="color: var(--secondary-color);"></i> Tambak Terverifikasi Resmi</h2>
+                <a href="#verifikasi" id="lihatSemuaTambak" class="view-all">Lihat Semua <i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+            
+            <div class="auction-grid" id="tambakGrid">
+                
+            </div>
+        </section>
+    </main>
+
+    
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" id="btnCloseModal"><i class="fa-solid fa-times"></i></button>
+            <h3 class="modal-title" id="authTitle">Masuk ke Fish Cup</h3>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px;" id="authSubtitle">Gunakan email dan kata sandi Anda untuk masuk.</p>
+            
+            <div class="form-group">
+                <label>Email Anda</label>
+                <input type="email" id="authEmail" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Kata Sandi</label>
+                <input type="password" id="authPassword" class="form-control" placeholder="Minimal 6 karakter">
+                <div style="text-align: right; margin-top: 5px;">
+                    <a href="#" onclick="resetPassword()" style="font-size: 0.85rem; color: var(--primary-color);">Lupa Password?</a>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="btnAuthSubmit">
+                Masuk Sekarang
+            </button>
+            
+            <p style="text-align: center; margin-top: 15px; font-size: 0.9rem;">
+                Belum punya akun? <a href="#" id="btnToggleAuth" style="color: var(--primary-color); font-weight: 600;">Daftar di sini</a>
+            </p>
+        </div>
+    </div>
+
+    
+    <div id="modalBidding" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="document.getElementById('modalBidding').classList.remove('active')"><i class="fa-solid fa-times"></i></button>
+            <h3 class="modal-title">Ikuti Lelang</h3>
+            <p id="bidItemName" style="text-align: center; font-weight: 600; margin-bottom: 10px;">Nama Ikan</p>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px;">Harga Saat Ini: <strong id="bidCurrentPrice" style="color: var(--accent-color); font-size: 1.2rem;">Rp0</strong></p>
+            
+            <div class="form-group">
+                <label>Nominal Penawaran Anda (Bid)</label>
+                <input type="number" id="bidInput" class="form-control">
+                <small style="color: #dc3545; display: none; margin-top: 5px;" id="bidError">Nominal harus lebih besar dari harga saat ini!</small>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="btnKirimBid">
+                <i class="fa-solid fa-gavel"></i> Pasang Bid Sekarang
+            </button>
+        </div>
+    </div>
+
+    
+    <div id="modalVideo" class="modal-overlay">
+        <div class="modal-card" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeVideoModal()"><i class="fa-solid fa-times"></i></button>
+            <h3 class="modal-title" style="margin-bottom: 10px;"><i class="fa-solid fa-video" style="color: var(--primary-color);"></i> Video Checking</h3>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 15px;">Menampilkan kondisi ikan dari <strong id="videoSellerName">Penjual</strong>...</p>
+            
+            <div class="video-container" id="playerVideoContainer" style="height: 300px; position: relative;">
+                
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="modalCheckout" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="document.getElementById('modalCheckout').classList.remove('active')"><i class="fa-solid fa-times"></i></button>
+            <h3 class="modal-title">Checkout & Pengiriman</h3>
+            
+            <div style="background: var(--bg-color); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <div class="checkout-item">
+                    <span><strong id="checkoutItemName">Ikan Kerapu</strong></span>
+                    <span id="checkoutItemPrice">Rp0</span>
+                </div>
+                <div class="checkout-item" style="margin-top: 10px; border-top: 1px solid var(--border-color); padding-top: 10px; display: flex; align-items: center; justify-content: space-between;">
+                    <label style="font-size: 0.9rem; margin-bottom: 0;">Jumlah Beli:</label>
+                    <input type="number" id="checkoutQty" value="1" min="1" class="form-control" style="width: 80px; padding: 5px 10px;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Nomor Handphone</label>
+                <input type="tel" id="checkoutPhone" class="form-control" placeholder="Contoh: 08123456789" required>
+            </div>
+
+            <div class="form-group">
+                <label>Alamat Pengiriman Lengkap</label>
+                <textarea id="checkoutAddress" class="form-control" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota, Kode Pos" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-truck-fast" style="color: var(--primary-color);"></i> Ekspedisi Khusus Ikan Hidup</label>
+                <select id="courierSelect" class="form-control" onchange="updateTotalCheckout()">
+                    <option value="50000">FishExpress (Kantung Oksigen Standard) - Rp 50.000</option>
+                    <option value="120000">AquaLogistics (Oksigen + Box Sterofom Es) - Rp 120.000</option>
+                    <option value="250000">Premium Live Courier (Garansi Hidup 100%) - Rp 250.000</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-wallet" style="color: var(--accent-color);"></i> Metode Pembayaran</label>
+                <select id="paymentMethod" class="form-control" onchange="updateInfoPembayaran()">
+                    <optgroup label="— Transfer Bank —">
+                        <option value="BCA">🏦 Bank BCA - 1234567890 a.n Fish Cup</option>
+                        <option value="Mandiri">🏦 Bank Mandiri - 9876543210 a.n Fish Cup</option>
+                        <option value="BNI">🏦 Bank BNI - 1122334455 a.n Fish Cup</option>
+                        <option value="BRI">🏦 Bank BRI - 5544332211 a.n Fish Cup</option>
+                    </optgroup>
+                    <optgroup label="— Lainnya —">
+                        <option value="COD">🚚 Bayar di Tempat (COD)</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="checkout-total">
+                <span>Total Pembayaran</span>
+                <span id="checkoutTotalAmount">Rp0</span>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" id="btnBayarSekarang">
+                <i class="fa-solid fa-shield-check"></i> Bayar Sekarang
+            </button>
+        </div>
+    </div>
+
+    
+    <div id="modalPesananSaya" class="modal-overlay">
+        <div class="modal-card" style="max-width: 600px;">
+            <button class="modal-close" onclick="document.getElementById('modalPesananSaya').classList.remove('active')"><i class="fa-solid fa-times"></i></button>
+            <h3 class="modal-title"><i class="fa-solid fa-box-open" style="color: var(--primary-color);"></i> Pesanan Saya</h3>
+            
+            
+            <div style="display: flex; gap: 8px; margin-bottom: 15px; margin-top: 10px;">
+                <button id="tabUserMenunggu" onclick="gantiTabUser('menunggu')"
+                    style="flex:1; padding: 8px 5px; border-radius: 8px; border: 2px solid var(--accent-color); background: var(--accent-color); color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+                    🟠 Menunggu
+                </button>
+                <button id="tabUserDikemas" onclick="gantiTabUser('dikemas')"
+                    style="flex:1; padding: 8px 5px; border-radius: 8px; border: 2px solid var(--primary-color); background: transparent; color: var(--primary-color); font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+                    🔵 Dikemas
+                </button>
+                <button id="tabUserSelesai" onclick="gantiTabUser('selesai')"
+                    style="flex:1; padding: 8px 5px; border-radius: 8px; border: 2px solid var(--secondary-color); background: transparent; color: var(--secondary-color); font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+                    🟢 Selesai
+                </button>
+            </div>
+
+            
+            <div id="kontenUserMenunggu" style="max-height: 400px; overflow-y: auto; display: block;">
+                <p style="text-align:center;color:var(--text-secondary);margin-top:20px;">Belum ada pesanan.</p>
+            </div>
+            <div id="kontenUserDikemas" style="max-height: 400px; overflow-y: auto; display: none;">
+                <p style="text-align:center;color:var(--text-secondary);margin-top:20px;">Belum ada pesanan.</p>
+            </div>
+            <div id="kontenUserSelesai" style="max-height: 400px; overflow-y: auto; display: none;">
+                <p style="text-align:center;color:var(--text-secondary);margin-top:20px;">Belum ada pesanan.</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="modalPembayaran" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="document.getElementById('modalPembayaran').classList.remove('active')"><i class="fa-solid fa-times"></i></button>
+            <h3 class="modal-title" id="judulPembayaran">Selesaikan Pembayaran</h3>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px;">
+                Total: <strong id="totalPembayaranTeks" style="color: var(--primary-color);">Rp0</strong>
+            </p>
+            
+            <div style="background: var(--primary-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px; text-align: center;">Silakan transfer ke rekening berikut:</p>
+                <div id="infoRekeningCard" style="background: var(--surface-color); border-radius: 10px; padding: 15px; border: 1px solid var(--border-color);">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                        <div id="bankIcon" style="width: 44px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; background: var(--primary-light);">🏦</div>
+                        <div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Nama Bank</div>
+                            <div id="bankNama" style="font-weight: 700; font-size: 1rem;">-</div>
+                        </div>
+                    </div>
+                    <div style="background: var(--bg-color); border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Nomor Rekening</div>
+                            <div id="bankNoRek" style="font-size: 1.15rem; font-weight: 800; letter-spacing: 1px; color: var(--primary-color);">-</div>
+                        </div>
+                        <button onclick="salinRekening()" style="background: none; border: 1px solid var(--primary-color); color: var(--primary-color); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 0.8rem;">
+                            <i class="fa-solid fa-copy"></i> Salin
+                        </button>
+                    </div>
+                    <div style="margin-top: 10px; font-size: 0.82rem; color: var(--text-secondary);">Atas Nama: <strong id="bankAtasNama">Fish Cup</strong></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Bukti Pembayaran</label>
+                <input type="file" id="inputBuktiPembayaran" class="form-control" accept="image/*" style="padding: 10px;">
+                <small style="color: var(--text-secondary); display: block; margin-top: 5px;">Format: JPG, PNG. Maks: 5MB.</small>
+            </div>
+            
+            
+            <div id="previewBukti" style="display: none; margin-bottom: 15px; text-align: center;">
+                <img id="imgPreview" src="" style="max-width: 100%; max-height: 200px; border-radius: 8px; border: 1px solid var(--border-color);">
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="btnSubmitPembayaran">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Konfirmasi & Upload Bukti
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+
