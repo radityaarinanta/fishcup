@@ -1,40 +1,38 @@
-# Fish Cup - Platform Lelang dan Pasar Ikan Modern
+# Fish Cup - Platform Digitalisasi Lelang dan Pasar Ikan Modern
 
-Fish Cup adalah platform e-commerce khusus perikanan yang menghubungkan pembeli langsung dengan tambak terverifikasi. Proyek ini merupakan implementasi dari rancangan Daily Project 6 yang berfokus pada transparansi, keamanan transaksi, dan logistik khusus hewan hidup.
-
-## Fitur Utama (Implementasi DP 6)
-
-*   **Register dan Login:** Sistem otentikasi menggunakan Firebase Auth untuk memisahkan peran Penjual (Admin) dan Pembeli.
-*   **Geotagging Tambak (Verified Farm):** Integrasi koordinat GPS untuk menjamin lokasi fisik sumber ikan.
-*   **Live Auction System:** Sistem lelang real-time dengan validasi penawaran harga tertinggi.
-*   **Live Video Checking:** Fitur untuk memverifikasi kondisi kesehatan ikan secara visual sebelum pembelian.
-*   **Specialized Logistics:** Pilihan pengiriman khusus ikan hidup dengan standar packing oksigen dan box sterofom.
-*   **Inventory Management:** Pengelolaan stok otomatis (increment/decrement) untuk pasar ikan harga tetap.
-
-## Teknologi yang Digunakan
-
-*   **Frontend:** HTML5, Vanilla CSS3 (Premium UI Design), JavaScript (ES6 Modules).
-*   **Backend:** Firebase Firestore (Real-time Database).
-*   **Authentication:** Firebase Auth.
-*   **Branding:** Custom Favicon dan FontAwesome 6.4.
+## Latar Belakang
+Fish Cup adalah solusi e-commerce yang dirancang untuk mengatasi masalah transparansi dan keamanan dalam transaksi perikanan. Proyek ini merupakan realisasi dari desain sistem pada **Daily Project 6**, yang mengintegrasikan fitur lelang real-time, validasi lokasi tambak, dan sistem logistik khusus hewan hidup.
 
 ---
 
-## Pengujian Kualitas (Berdasarkan Use Case DP 6)
+## Laporan Kesesuaian Desain (DP 6) vs Implementasi (DP 7)
 
-Berikut adalah tabel pengujian aplikasi Fish Cup untuk memastikan seluruh fungsionalitas telah sesuai dengan rancangan Use Case pada Daily Project 6:
+Berdasarkan dokumen Rekayasa Kebutuhan pada Daily Project 6, berikut adalah laporan hasil pengujian kualitas fungsionalitas website:
 
-| No | Use Case (Rancangan DP 6) | Skenario Pengujian (Implementasi DP 7) | Indikator Keberhasilan | Status |
+| No | Use Case (Rancangan DP 6) | Alur Utama Desain (DP 6) | Hasil Implementasi (DP 7) | Status |
 |:---:|:---|:---|:---|:---:|
-| 1 | UC 1: Register / Login | Masuk menggunakan akun Pembeli dan Penjual. | Berhasil akses dashboard sesuai hak akses (Role-based). | Pass |
-| 2 | UC 2: Geotagging Tambak | Klik "Buka di Google Maps" pada kartu tambak. | Koordinat GPS akurat dan membuka lokasi tambak dengan benar. | Pass |
-| 3 | UC 3: Membuka Lelang | Tambah produk lelang melalui Dashboard Admin. | Produk muncul di halaman utama dengan fitur hitung mundur. | Pass |
-| 4 | UC 4: Bidding (Ikut Lelang) | Melakukan penawaran harga pada item aktif. | Harga terupdate real-time dan bid masuk ke database Firestore. | Pass |
-| 5 | UC 5: Live Video Checking | Klik tombol video pada produk yang diminati. | Muncul modal pemutar video untuk verifikasi kondisi ikan. | Pass |
-| 6 | UC 6: Kurir Khusus | Memilih opsi "Logistik Ikan Hidup" saat checkout. | Biaya packing standar perikanan terhitung otomatis dalam total. | Pass |
+| 1 | **Register / Login** | Validasi Email/Password melalui sistem untuk akses dashboard. | Implementasi Firebase Auth dengan pemisahan akses User dan Admin. | ✅ Pass |
+| 2 | **Geotagging Tambak** | Mencatat koordinat GPS dan memberikan label "Verified Farm". | Fitur input koordinat di Admin dan tampilan "Verified Farm" di User terhubung ke Google Maps. | ✅ Pass |
+| 3 | **Membuka Lelang** | Memasukkan harga buka dan durasi lelang otomatis. | Form Admin mendukung input durasi, harga buka, dan timer hitung mundur otomatis. | ✅ Pass |
+| 4 | **Bidding (Ikut Lelang)** | Memperbarui harga tertinggi dan memberi notifikasi ke penawar lain. | Sinkronisasi real-time via Firestore dan notifikasi Toast saat ada bid baru. | ✅ Pass |
+| 5 | **Live Video Checking** | Menampilkan kondisi ikan secara visual sebelum konfirmasi pembelian. | Tombol "Video" membuka modal player video (YouTube/MP4) secara instan. | ✅ Pass |
+| 6 | **Kurir Khusus** | Menghitung estimasi biaya berdasarkan standar keamanan (oksigen/packing). | Opsi logistik khusus terintegrasi di modal checkout dengan kalkulasi harga dinamis. | ✅ Pass |
 
 ---
 
-link publish web : https://fishcup-d5b81.web.app/index.html
+## Fitur Tambahan (Peningkatan Kualitas)
+Selain Use Case utama di atas, website ini juga telah dilengkapi dengan fitur tambahan untuk meningkatkan aspek kualitas website:
+*   **Inventory Management:** Sistem stok otomatis (increment/decrement) untuk menjamin ketersediaan barang.
+*   **Real-time Stock Update:** User akan melihat perubahan stok secara langsung tanpa perlu melakukan refresh halaman.
+*   **Atomic Transactions:** Menjamin integritas data saat terjadi transaksi bersamaan pada item lelang yang sama.
 
- 
+## Teknologi Utama
+*   **Frontend:** Vanilla JavaScript (ES6 Modules), CSS3 (Custom Design System).
+*   **Backend & Database:** Google Cloud Firestore (Real-time).
+*   **Authentication:** Firebase Authentication.
+*   **Hosting:** Firebase Hosting (24/7 Accessibility).
+
+## Akses Website
+*   **Link Publish Web:** [https://fishcup-d5b81.web.app/index.html](https://fishcup-d5b81.web.app/index.html)
+
+
